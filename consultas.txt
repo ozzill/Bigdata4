@@ -1,0 +1,40 @@
+--Consulta--
+{ COD_MUN: 76113 }
+
+--Actualizacion--
+{ CODIGO_RNT: "61,991" },
+{ $set: { HABITACIONES: 126 }}
+
+--Consulta con adicon de sumar--
+db.tarea4.aggregate([
+  {
+    $match: {
+      COD_MUN: 76113
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      totalHabitaciones: {
+        $sum: "$HABITACIONES"
+      }
+    }
+  }
+]);
+--Consulta agrupando los años--
+db.tarea4.aggregate([
+  {
+    $group: {
+      _id: "$ANO",
+      totalRegistros: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { _id: 1 }
+  }
+]);
+--Consulta de hoteles que no tienen habitaciones--
+db.tarea4.find(
+  { HABITACIONES: 0 },
+  { RAZON_SOCIAL_ESTABLECIMIENTO: 1, _id: 0 }
+);
